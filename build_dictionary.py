@@ -124,11 +124,11 @@ def main():
         raise ValueError("Expected exactly one dictionary block")
     script.write_text(output, encoding="utf-8", newline="\n")
     (project / "dictionary.json").write_text(json.dumps(dictionary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (project / "UPSTREAM-LICENSE.txt").write_text(read_source("LICENSE"), encoding="utf-8")
+    (project / "THIRD-PARTY-NOTICES.txt").write_text(read_source("LICENSE"), encoding="utf-8")
     record = {"entries": len(dictionary), "ambiguous_labels_skipped": sum(len(v) > 1 for v in candidates.values()),
               "source": str(source), "inputs_read_only": [{"path": str(p), "sha256": digest(p)} for p in read_files],
               "upstream": "https://github.com/javaht/claude-desktop-zh-cn",
-              "license": "MIT; see UPSTREAM-LICENSE.txt",
+              "license": "MIT; see THIRD-PARTY-NOTICES.txt",
               "application_files_written": []}
     (project / "dictionary-provenance.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"entries": len(dictionary), "ambiguous_labels_skipped": record["ambiguous_labels_skipped"],

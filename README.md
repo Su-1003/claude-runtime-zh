@@ -115,7 +115,7 @@ The build reads input resources and writes only to this project directory. Gener
 
 ## Attribution and license
 
-Translation data is adapted from [javaht/claude-desktop-zh-cn](https://github.com/javaht/claude-desktop-zh-cn), matched against English resources from the corresponding application version. Input hashes are recorded in `dictionary-provenance.json`. The upstream MIT license is preserved in `UPSTREAM-LICENSE.txt`.
+Translation data is adapted from [javaht/claude-desktop-zh-cn](https://github.com/javaht/claude-desktop-zh-cn), matched against English resources from the corresponding application version. Input hashes are recorded in `dictionary-provenance.json`. The upstream MIT license is preserved in `THIRD-PARTY-NOTICES.txt`.
 
 This project is licensed under the [MIT License](LICENSE). The repository does not include Claude installation files. Claude and related trademarks belong to their respective owners.
 

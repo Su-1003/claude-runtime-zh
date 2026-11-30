@@ -120,7 +120,7 @@ python build_dictionary.py --source "path/to/claude-desktop-zh-cn-main.zip" --re
 
 ## 来源与许可
 
-翻译数据参考 [javaht/claude-desktop-zh-cn](https://github.com/javaht/claude-desktop-zh-cn)，与对应版本的英文资源匹配生成。来源文件哈希见 `dictionary-provenance.json`，保留上游 MIT 许可于 `UPSTREAM-LICENSE.txt`。
+翻译数据参考 [javaht/claude-desktop-zh-cn](https://github.com/javaht/claude-desktop-zh-cn)，与对应版本的英文资源匹配生成。来源文件哈希见 `dictionary-provenance.json`，保留上游 MIT 许可于 `THIRD-PARTY-NOTICES.txt`。
 
 本项目采用 [MIT License](LICENSE)。仓库不包含 Claude 安装文件。Claude 及相关商标属于其各自所有者。
 

@@ -17,6 +17,6 @@
     }
   ],
   "upstream": "https://github.com/javaht/claude-desktop-zh-cn",
-  "license": "MIT; see UPSTREAM-LICENSE.txt",
+  "license": "MIT; see THIRD-PARTY-NOTICES.txt",
   "application_files_written": []
 }
