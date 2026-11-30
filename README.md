@@ -1,6 +1,31 @@
-# Claude Desktop Runtime Chinese UI
+<p align="center">
+  <img src="icon.svg" width="140" alt="claude-runtime-zh icon"/>
+</p>
 
-**English** | [简体中文](README.zh-CN.md)
+<h1 align="center">claude-runtime-zh</h1>
+
+<p align="center">
+  A third-party Chinese interface for Claude Desktop on Windows:<br>
+  double-click the launcher and the current window turns Chinese; no install files touched, restore any time.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License"/></a>
+  <img src="https://img.shields.io/badge/dependencies-none-green?style=flat-square" alt="No dependencies"/>
+  <img src="https://img.shields.io/badge/build_step-none-lightgrey?style=flat-square" alt="No build step"/>
+  <img src="https://img.shields.io/badge/platform-Windows-0078d7?style=flat-square" alt="Windows"/>
+  <img src="https://img.shields.io/badge/powershell-5.1+-0078d7?style=flat-square" alt="PowerShell 5.1+"/>
+  <img src="https://img.shields.io/badge/tested_on-CD_4.42+-0078d7?style=flat-square" alt="Tested on Claude Desktop 4.42+"/>
+  <img src="https://img.shields.io/badge/version-v0.5.1-blue?style=flat-square" alt="v0.5.1"/>
+</p>
+
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+> It is not a plugin, nor a patch. It lives entirely outside Claude — it does not modify EXE / ASAR files, does not write the registry, and installs no background service. Claude can crash and it is still there; uninstall it and everything returns to its original state.
+
+---
 
 A third-party Chinese interface script for Claude Desktop on Windows. Run the launcher to translate interface text in the current window. Page translation must be reapplied after a restart or full page refresh. Native menu language persists until restored.
 
