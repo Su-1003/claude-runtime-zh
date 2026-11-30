@@ -1,8 +1,165 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="claude-runtime-zh">
-  <title>claude-runtime-zh</title>
-  <rect x="16" y="16" width="480" height="480" rx="100" fill="#162d3d"/>
-  <rect x="126" y="106" width="260" height="290" rx="24" fill="#f0f4f8"/>
-  <text x="256" y="344" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="160" font-weight="700" fill="#1a3654">文</text>
-  <path d="M 176 396 A 80 80 0 0 0 336 396" fill="none" stroke="#4a90d9" stroke-width="18" stroke-linecap="round"/>
-  <polygon points="322,378 356,396 322,414" fill="#4a90d9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <!-- 主背景深空渐变 -->
+    <linearGradient id="bgGrad" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222738"/>
+      <stop offset="55%" stop-color="#161A26"/>
+      <stop offset="100%" stop-color="#0E111A"/>
+    </linearGradient>
+
+    <!-- 外框渐变：Claude 暖陶土橙 -> 冷静灰蓝 -> Windows 天空蓝 -->
+    <linearGradient id="borderGrad" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EE8F70" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#64748B" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <!-- 环境光晕 -->
+    <radialGradient id="glowClaude" cx="0.24" cy="0.24" r="0.60">
+      <stop offset="0%" stop-color="#E07A5F" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#E07A5F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowWin" cx="0.78" cy="0.76" r="0.60">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 后层未修改原窗口（代表不修改 EXE/ASAR 安装文件） -->
+    <linearGradient id="backCardFill" x1="80" y1="86" x2="364" y2="358" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A3248" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#181D2B" stop-opacity="0.68"/>
+    </linearGradient>
+    <linearGradient id="backCardStroke" x1="80" y1="86" x2="364" y2="358" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <!-- 前层运行时汉化浮层（代表便携运行时注入覆盖） -->
+    <linearGradient id="frontCardFill" x1="122" y1="130" x2="432" y2="426" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#282E42" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#1B2030" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#131724" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="frontCardStroke" x1="122" y1="130" x2="432" y2="426" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6A68C" stop-opacity="0.88"/>
+      <stop offset="48%" stop-color="#CBD5E1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.88"/>
+    </linearGradient>
+
+    <!-- 暖陶土橙星芒与状态条 -->
+    <linearGradient id="claudeSparkGrad" x1="140" y1="142" x2="168" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBB8A0"/>
+      <stop offset="100%" stop-color="#D96B48"/>
+    </linearGradient>
+    <linearGradient id="accentPillGrad" x1="176" y1="154" x2="246" y2="154" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EE8F70" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <!-- 核心几何汉字「中」 -->
+    <linearGradient id="hanziGrad" x1="277" y1="204" x2="277" y2="394" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D8E4F6"/>
+    </linearGradient>
+
+    <!-- 右下角一键应用/恢复双向徽章 -->
+    <linearGradient id="cycleBadgeGrad" x1="372" y1="366" x2="444" y2="438" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <clipPath id="squircleClip">
+      <rect x="24" y="24" width="464" height="464" rx="108"/>
+    </clipPath>
+  </defs>
+
+  <!-- 图标圆角矩形底板 -->
+  <g clip-path="url(#squircleClip)">
+    <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgGrad)"/>
+    <rect x="24" y="24" width="464" height="464" fill="url(#glowClaude)"/>
+    <rect x="24" y="24" width="464" height="464" fill="url(#glowWin)"/>
+
+    <!-- 细微网格点阵纹理，呼应 DevTools 运行时环境 -->
+    <g fill="#CBD5E1" opacity="0.06">
+      <circle cx="72" cy="72" r="2.2"/><circle cx="112" cy="72" r="2.2"/><circle cx="400" cy="72" r="2.2"/><circle cx="440" cy="72" r="2.2"/>
+      <circle cx="72" cy="400" r="2.2"/><circle cx="72" cy="440" r="2.2"/><circle cx="112" cy="440" r="2.2"/>
+    </g>
+
+    <rect x="25.5" y="25.5" width="461" height="461" rx="106.5" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  </g>
+
+  <rect x="24" y="24" width="464" height="464" rx="108" stroke="url(#borderGrad)" stroke-width="3"/>
+
+  <!-- 后层：原版桌面应用窗口（保持未修改、只读垫底） -->
+  <g>
+    <rect x="80" y="86" width="284" height="272" rx="34" fill="url(#backCardFill)" stroke="url(#backCardStroke)" stroke-width="2.5"/>
+    <line x1="94" y1="126" x2="350" y2="126" stroke="#94A3B8" stroke-opacity="0.22" stroke-width="2"/>
+    <circle cx="108" cy="106" r="4.5" fill="#EE8F70" fill-opacity="0.55"/>
+    <circle cx="124" cy="106" r="4.5" fill="#94A3B8" fill-opacity="0.40"/>
+    <circle cx="140" cy="106" r="4.5" fill="#38BDF8" fill-opacity="0.50"/>
+  </g>
+
+  <!-- 前层：运行时汉化窗口浮层 -->
+  <g>
+    <!-- 柔和投影 -->
+    <rect x="122" y="136" width="310" height="296" rx="38" fill="#07090F" fill-opacity="0.55"/>
+    <rect x="122" y="130" width="310" height="296" rx="38" fill="url(#frontCardFill)" stroke="url(#frontCardStroke)" stroke-width="3"/>
+
+    <!-- 窗口顶栏 -->
+    <line x1="138" y1="178" x2="416" y2="178" stroke="#CBD5E1" stroke-opacity="0.16" stroke-width="2"/>
+
+    <!-- 左上角 Claude 灵感六芒星芒 + 渐进状态条 -->
+    <g transform="translate(154, 154)" stroke="url(#claudeSparkGrad)" stroke-width="4.2" stroke-linecap="round">
+      <line x1="0" y1="-11" x2="0" y2="11"/>
+      <line x1="-9.5" y1="-5.5" x2="9.5" y2="5.5"/>
+      <line x1="-9.5" y1="5.5" x2="9.5" y2="-5.5"/>
+    </g>
+    <rect x="176" y="150" width="68" height="8" rx="4" fill="url(#accentPillGrad)"/>
+
+    <!-- 右上角 Windows 极简窗口控制提示 -->
+    <g opacity="0.45" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round">
+      <line x1="364" y1="154" x2="376" y2="154"/>
+      <rect x="388" y="148" width="12" height="12" rx="2.5" fill="none"/>
+    </g>
+
+    <!-- 核心几何汉字「中」 -->
+    <g fill="url(#hanziGrad)">
+      <path fill-rule="evenodd" d="
+        M 221 247
+        L 333 247
+        Q 349 247 349 263
+        L 349 333
+        Q 349 349 333 349
+        L 221 349
+        Q 205 349 205 333
+        L 205 263
+        Q 205 247 221 247 Z
+        M 231 271
+        L 231 325
+        Q 231 327 233 327
+        L 321 327
+        Q 323 327 323 325
+        L 323 271
+        Q 323 269 321 269
+        L 233 269
+        Q 231 269 231 271 Z
+      "/>
+      <rect x="265" y="204" width="24" height="190" rx="12"/>
+    </g>
+  </g>
+
+  <!-- 右下角：一键应用 / 一键恢复可逆切换徽章 -->
+  <g transform="translate(408, 402)">
+    <circle cx="0" cy="0" r="42" fill="#10131D"/>
+    <circle cx="0" cy="0" r="35" fill="url(#cycleBadgeGrad)"/>
+    <!-- 双向循环箭头（应用中文 ⇄ 恢复英文） -->
+    <g fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 上半弧（顺时针向右） -->
+      <path d="M -14 -4 A 15 15 0 0 1 13 -8"/>
+      <polyline points="7,-14 14,-8 8,-1"/>
+      <!-- 下半弧（顺时针向左） -->
+      <path d="M 14 4 A 15 15 0 0 1 -13 8"/>
+      <polyline points="-7,14 -14,8 -8,1"/>
+    </g>
+  </g>
 </svg>
